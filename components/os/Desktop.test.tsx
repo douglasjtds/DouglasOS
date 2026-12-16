@@ -58,7 +58,7 @@ describe("Desktop icons", () => {
       "DouglasOS Media Player",
       "Retro Cam",
       "DouglasOS Paint",
-      "Command Prompt",
+      "DouglasOS Command Prompt",
       "Games",
       "Recycle Bin",
     ]);

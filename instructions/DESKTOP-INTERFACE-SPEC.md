@@ -402,7 +402,7 @@ One shell for every width: `ShellGate` always mounts `DesktopShell`, and compone
 | Run / palette: move, run, close | `↑`/`↓`, `Enter`, `Esc` (Run: Esc closes the suggestions first) | — | 7 — done |
 | Messenger: send / new line | `Enter` / `Shift+Enter` | — | 5b |
 | Messenger: close form / window | `Esc` (form first; from the composer it closes the window) | — | 5b |
-| cmd.exe: run / history / complete / clear line / clear screen | `Enter` / `↑` `↓` / `Tab` (`Shift+Tab` leaves the field) / `Esc` / `Ctrl+L` (`Cmd+L` on macOS) — focus in the prompt | phones: chips | 13 — done |
+| cmd.exe: run / history / complete / clear line / clear screen | `Enter` / `↑` `↓` / `Tab` (`Shift+Tab` leaves the field) / `Esc` / `Ctrl+L` (`Cmd+L` stays the browser's) — focus in the prompt | phones: chips | 13 — done |
 | Paint: undo / redo / save as PNG | `Ctrl+Z` / `Ctrl+Y` or `Ctrl+Shift+Z` / `Ctrl+S` (`Cmd` on macOS; focus inside Paint) | Edit and File menus, Undo/Redo buttons | 10 — done |
 | Paint: cancel the stroke in progress | `Esc` (only mid-stroke; otherwise it closes the window as usual) | — | 10 — done |
 | "DON'T OPEN THIS.exe": leave the egg | `Esc` (never reaches the window manager) | click anywhere | 10 — done |
@@ -748,7 +748,7 @@ A Command Prompt window: a read-only, fictional console. It is a way to browse t
 
 ### Where it lives
 
-- Registry id `cmd`, title from `apps.cmd.title` ("Command Prompt" on the desktop, Start menu and title bar), a window app with the `bare` surface (the app paints its own black console body instead of the beige Luna one). `apps.cmd.fileLabel` ("cmd.exe") exists in the messages but no code reads it yet; the file name only appears in copy and in the Run… aliases.
+- Registry id `cmd`, title from `apps.cmd.title` ("DouglasOS Command Prompt" on the desktop, Start menu and title bar), a window app with the `bare` surface (the app paints its own black console body instead of the beige Luna one). `apps.cmd.fileLabel` ("cmd.exe") exists in the messages but no code reads it yet; the file name only appears in copy and in the Run… aliases.
 - **All Programs ▸ Accessories** and a **desktop icon** in the fun group right after Paint (one more icon: 17 selectable on desktop; phones gain an icon row).
 - **Run… / palette:** `cmd`, `terminal`, `command prompt`, `powershell`, `bash`, `sh`, `zsh`, `prompt` open it (aliases of the launcher). Only the Run… dialog discovers the `run-cmd` egg; the command palette does not.
 
@@ -772,7 +772,7 @@ A Command Prompt window: a read-only, fictional console. It is a way to browse t
 | Command | What it does |
 |---------|--------------|
 | `help` | Lists the commands |
-| `dir` (`ls`) / `cd` / `tree` | List, change directory (the prompt shows the cwd), draw the tree |
+| `dir` (`ls`) / `cd` / `tree` `[path]` | List, change directory (the prompt shows the cwd), draw the tree. Classic single-letter switches (`dir /w`, `cd /d`) are ignored; `/?` prints that command's help line |
 | `type` (`cat`) `<file>` | Print a text file (the app's content as text) |
 | `start` (`open`) `<name>` | Open a file as its app: `.txt` → the window, `resume.pdf` → downloads the CV, `<game>.exe` → the game, project → its case study in Explorer |
 | `cv` / `contact` / `msg` | Download the CV / open Contact / open WhatsApp in a new tab with your text pre-filled (`wa.me`; the page sends nothing and needs text: `msg <text>`) |

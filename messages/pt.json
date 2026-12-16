@@ -680,10 +680,10 @@
       "description": "Flippers, bumpers e um recorde para bater"
     },
     "cmd": {
-      "title": "Prompt de Comando",
+      "title": "Prompt de Comando DouglasOS",
       "description": "Uma linha de comando, estilo DouglasOS",
       "fileLabel": "cmd.exe",
-      "banner": "DouglasOS [Versão 1.5]",
+      "banner": "DouglasOS 1.5 — linha de comando",
       "bannerHint": "Digite help para ver o que realmente funciona.",
       "inputLabel": "Comando",
       "chipsLabel": "Comandos rápidos",

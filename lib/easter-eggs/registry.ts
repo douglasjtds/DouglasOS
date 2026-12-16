@@ -7,7 +7,7 @@
  */
 
 /** v1.5 stage that ships the hook calling `discover()` for an egg. */
-export type EasterEggStage = "1" | "5" | "5b" | "6" | "7" | "8" | "10" | "13" | "14";
+export type EasterEggStage = "1" | "5" | "5b" | "6" | "7" | "8" | "10" | "14";
 
 export interface EasterEgg {
   id: string;

@@ -30,7 +30,7 @@ beforeEach(() => {
 describe("CmdApp", () => {
   it("shows the banner and runs help", async () => {
     renderWithIntl(<CmdApp />);
-    expect(log()).toHaveTextContent("DouglasOS [Version 1.5]");
+    expect(log()).toHaveTextContent("DouglasOS 1.5 — command line");
     await userEvent.type(input(), "help{Enter}");
     expect(log()).toHaveTextContent("C:\\DouglasOS> help");
     expect(log().textContent).toContain("dir");
@@ -116,7 +116,7 @@ describe("CmdApp", () => {
         <CmdApp />
       </NextIntlClientProvider>,
     );
-    expect(log()).toHaveTextContent("DouglasOS [Versão 1.5]");
+    expect(log()).toHaveTextContent("DouglasOS 1.5 — linha de comando");
     await userEvent.type(screen.getByRole("textbox", { name: "Comando" }), "mkdir x{Enter}");
     expect(log()).toHaveTextContent("Este drive é somente leitura");
   });

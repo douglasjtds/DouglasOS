@@ -52,6 +52,22 @@ describe("runCommand", () => {
     expect(out).toContain("└─");
   });
 
+  it("tree accepts a path and rejects files or missing folders", () => {
+    const out = run("tree Games").output;
+    expect(out[0]).toBe("C:\\DouglasOS\\Games");
+    expect(out.join("\n")).not.toContain("Projects");
+    expect(run("tree about.txt").output[0]).toBe(en("apps.cmd.errors.notDir", { path: "about.txt" }));
+    expect(run("tree nope").output[0]).toBe(en("apps.cmd.errors.notFound", { path: "nope" }));
+  });
+
+  it("ignores classic switches on path commands and answers /? with help", () => {
+    expect(run("dir /w").output[0]).toBe(en("apps.cmd.dir.header", { path: "C:\\DouglasOS" }));
+    expect(run("dir /s Projects").output[0]).toBe(en("apps.cmd.dir.header", { path: "C:\\DouglasOS\\Projects" }));
+    expect(run("cd /d C:\\DouglasOS\\Games", ["Projects"]).cwd).toEqual(["Games"]);
+    expect(run("cd /", ["Projects"]).cwd).toEqual([]);
+    expect(run("dir /?").output).toEqual([`dir — ${en("apps.cmd.help.dir")}`]);
+  });
+
   it("type prints the file, refuses folders and binaries", () => {
     expect(run("type about.txt").output[0]).toBe(en("apps.about.name"));
     expect(run("type projects").output[0]).toBe(en("apps.cmd.errors.notFile", { path: "projects" }));

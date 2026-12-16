@@ -10,7 +10,6 @@ import {
   formatPath,
   isBinary,
   resolvePath,
-  ROOT,
   type FsDir,
   type FsFile,
   type FsNode,
@@ -73,6 +72,9 @@ const WRITE_COMMANDS = new Set(["mkdir", "md", "del", "rm", "copy", "move", "ren
 const run = (target: RunTarget): CmdEffect => ({ kind: "run", target });
 const launcher = (id: Extract<RunTarget, { kind: "launcher" }>["id"], route?: string): CmdEffect =>
   run(route ? { kind: "launcher", id, route } : { kind: "launcher", id });
+
+const PATH_COMMANDS = new Set(["dir", "cd", "type", "tree"]);
+const SWITCH = /(^|\s)\/[a-z](?=\s|$)/gi;
 
 function notFound(ctx: CmdContext, path: string): CmdResult {
   return { output: [ctx.t("apps.cmd.errors.notFound", { path })] };
@@ -137,10 +139,14 @@ function type(argText: string, ctx: CmdContext): CmdResult {
   return { output: renderFile(node.source, ctx.t) };
 }
 
-function tree(ctx: CmdContext): CmdResult {
-  const start = resolvePath(ctx.cwd, ".");
-  const root = start?.node.type === "dir" ? start.node : ROOT;
-  const lines: string[] = [formatPath(start?.path ?? [])];
+function tree(argText: string, ctx: CmdContext): CmdResult {
+  const start = resolvePath(ctx.cwd, argText === "" ? "." : argText);
+  if (!start) return notFound(ctx, argText);
+  if (start.node.type !== "dir") {
+    return { output: [ctx.t("apps.cmd.errors.notDir", { path: argText })] };
+  }
+  const root = start.node;
+  const lines: string[] = [formatPath(start.path)];
   const walk = (children: FsNode[], prefix: string) => {
     children.forEach((child, i) => {
       const last = i === children.length - 1;
@@ -206,9 +212,18 @@ export function runCommand(line: string, ctx: CmdContext): CmdResult {
   const normalized = line.replace(/^(\s*cd)(?=\.\.|\\|\/)/i, "$1 ");
   const parsed = parseLine(normalized);
   if (!parsed) return { output: [] };
-  const { args, argText } = parsed;
+  const { args } = parsed;
   const name = ALIASES[parsed.name] ?? parsed.name;
   const { t } = ctx;
+
+  // Classic switches (`dir /w`, `cd /d C:\`) on the path commands: `/?` shows that
+  // command's help line, any other single-letter switch is ignored instead of being
+  // read as an absolute path.
+  let { argText } = parsed;
+  if (PATH_COMMANDS.has(name)) {
+    if (args.includes("/?")) return help([name], ctx);
+    argText = argText.replace(SWITCH, " ").trim();
+  }
 
   switch (name) {
     case "help":
@@ -220,7 +235,7 @@ export function runCommand(line: string, ctx: CmdContext): CmdResult {
     case "type":
       return type(argText, ctx);
     case "tree":
-      return tree(ctx);
+      return tree(argText, ctx);
     case "start":
       return start(argText, ctx);
     case "cv":

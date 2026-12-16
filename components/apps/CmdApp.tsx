@@ -78,9 +78,10 @@ export default function CmdApp() {
   const [value, setValue] = useState("");
   const [caret, setCaret] = useState(0);
   const [focused, setFocused] = useState(false);
-  const [history, setHistory] = useState<string[]>([]);
-  // Position while walking the history; `history.length` = the fresh line.
-  const [historyIndex, setHistoryIndex] = useState(0);
+  // Session history plus the position while walking it (`index === entries.length`
+  // is the fresh line). One state so back-to-back runs (fast chip taps) update it
+  // functionally and never drop an entry.
+  const [history, setHistory] = useState<{ entries: string[]; index: number }>({ entries: [], index: 0 });
 
   const prompt = `${formatPath(cwd)}>`;
 
@@ -131,18 +132,20 @@ export default function CmdApp() {
       setScreen((prev) => append(prev, [`${prompt} ${line}`, ...result.output]));
     }
     if (result.cwd) setCwd(result.cwd);
-    const nextHistory = line.trim() ? [...history, line] : history;
-    setHistory(nextHistory);
-    setHistoryIndex(nextHistory.length);
+    setHistory((prev) => {
+      const entries = line.trim() ? [...prev.entries, line] : prev.entries;
+      return { entries, index: entries.length };
+    });
     setLine("");
     effects.forEach(performEffect);
   }
 
   function recall(step: -1 | 1) {
-    const next = Math.min(history.length, Math.max(0, historyIndex + step));
-    if (next === historyIndex) return;
-    setHistoryIndex(next);
-    setLine(history[next] ?? "");
+    const { entries, index } = history;
+    const next = Math.min(entries.length, Math.max(0, index + step));
+    if (next === index) return;
+    setHistory({ entries, index: next });
+    setLine(entries[next] ?? "");
   }
 
   /** Complete the last token: a command name first, a path after it. */
@@ -174,8 +177,9 @@ export default function CmdApp() {
     } else if (e.key === "Escape") {
       e.preventDefault();
       setLine("");
-      setHistoryIndex(history.length);
-    } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "l") {
+      setHistory((prev) => ({ ...prev, index: prev.entries.length }));
+    } else if (e.ctrlKey && !e.metaKey && e.key.toLowerCase() === "l") {
+      // Ctrl+L only: Cmd+L on macOS stays the browser's address-bar shortcut.
       e.preventDefault();
       setScreen((prev) => ({ base: prev.base + prev.lines.length, lines: [] }));
     }

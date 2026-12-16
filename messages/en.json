@@ -680,10 +680,10 @@
       "description": "Flippers, bumpers and a high score to beat"
     },
     "cmd": {
-      "title": "Command Prompt",
+      "title": "DouglasOS Command Prompt",
       "description": "A command line, DouglasOS style",
       "fileLabel": "cmd.exe",
-      "banner": "DouglasOS [Version 1.5]",
+      "banner": "DouglasOS 1.5 — command line",
       "bannerHint": "Type help to see what actually works.",
       "inputLabel": "Command",
       "chipsLabel": "Quick commands",
