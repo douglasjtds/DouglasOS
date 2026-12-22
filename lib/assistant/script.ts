@@ -51,7 +51,7 @@ const DISMISS: AssistantAction = { kind: "dismiss" };
 export const STANDARD_ACTIONS: readonly AssistantAction[] = [
   { kind: "openProject" },
   { kind: "openApp", app: "contact" },
-  { kind: "downloadCv" },
+  { kind: "openCv" },
   NEXT_TIP,
   DISMISS,
 ];
@@ -107,7 +107,7 @@ export function projectsTipMessage(): AssistantMessage {
 
 /** After a stretch of inactivity: the recruiter essentials. */
 export function idleMessage(): AssistantMessage {
-  return message("idle", "idle", [{ kind: "downloadCv" }, { kind: "openApp", app: "contact" }, DISMISS], {
+  return message("idle", "idle", [{ kind: "openCv" }, { kind: "openApp", app: "contact" }, DISMISS], {
     auto: true,
   });
 }

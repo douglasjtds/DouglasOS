@@ -21,7 +21,7 @@ import { cn } from "@/lib/utils";
 export interface ExplorerActions {
   go: (route: string) => void;
   contact: () => void;
-  downloadCv: () => void;
+  openCv: () => void;
   close: () => void;
 }
 
@@ -53,7 +53,7 @@ function FileItems({
     <>
       {entry(NavHomeIcon, t("home"), () => actions.go(PROJECTS_HOME_ROUTE), "home")}
       {entry(ContactIcon, t("contact"), actions.contact, "contact")}
-      {entry(ResumeIcon, t("downloadCv"), actions.downloadCv, "cv")}
+      {entry(ResumeIcon, t("openCv"), actions.openCv, "cv")}
     </>
   );
 }

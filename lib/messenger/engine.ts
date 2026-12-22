@@ -23,13 +23,13 @@ export * from "@/lib/messenger/types";
 export interface QuickReplyTurn {
   /** The visitor's line it posts ("Can I see your projects?"). */
   sayKey: string;
-  /** Runs right away (one click: e.g. the CV downloads immediately). */
+  /** Runs right away (one click: e.g. the CV opens immediately). */
   effect?: MessengerAction;
   reply: ScriptReply;
 }
 
 const KEY = "messenger.replies";
-const CV: MessengerAction = { kind: "downloadCv" };
+const CV: MessengerAction = { kind: "openCv" };
 const CONTACT: MessengerAction = { kind: "openApp", app: "contact" };
 const LEAVE_MESSAGE: MessengerAction = { kind: "leaveMessage" };
 const PROJECT_LIST: MessengerAction = { kind: "openApp", app: "projects" };
@@ -123,7 +123,7 @@ export function quickReplyTurn(id: QuickReplyId): QuickReplyTurn {
   const sayKey = `messenger.quickReplies.${id}.say`;
   switch (id) {
     case "cv":
-      // One click: the CV downloads right away; the link below is a backup.
+      // One click: the CV opens right away; the link below is a backup.
       return { sayKey, effect: CV, reply: { lines: [line("cvSent", [CV, CONTACT])], quickReplies: suggestionsAfter("cv") } };
     case "leaveMessage":
       return { sayKey, effect: LEAVE_MESSAGE, reply: { lines: [line("leaveMessage")], quickReplies: suggestionsAfter("leaveMessage") } };

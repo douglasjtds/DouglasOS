@@ -3,6 +3,7 @@ import {
   assistantBubble,
   assistantCharacter,
   desktopIcon,
+  expectCvTab,
   gotoDesktop,
   hideNextDevIndicator,
   messengerTray,
@@ -65,10 +66,7 @@ test.describe("touch shell", () => {
 
     // CV in two taps: Start → Résumé (CV).
     await startButton(page).tap();
-    const downloadPromise = page.waitForEvent("download");
-    await startItem(page, "resume").tap();
-    const download = await downloadPromise;
-    expect(download.suggestedFilename()).toContain(".pdf");
+    await expectCvTab(page, () => startItem(page, "resume").tap());
   });
 
   test("no horizontal scroll, and the taskbar and icons are ≥ 44px touch targets", async ({ page }) => {
@@ -323,10 +321,8 @@ test.describe("touch shell", () => {
     await expect(field).toBeVisible();
     const fieldBox = (await field.boundingBox())!;
     expect(fieldBox.y).toBeLessThan(page.viewportSize()!.height / 2);
-    const downloadPromise = page.waitForEvent("download");
     await field.fill("cv");
-    await field.press("Enter");
-    expect((await downloadPromise).suggestedFilename()).toContain(".pdf");
+    await expectCvTab(page, () => field.press("Enter"));
   });
 
   test("Messenger: full screen from the tray, chips scroll sideways, composer above the taskbar, CV one tap away", async ({
@@ -357,8 +353,6 @@ test.describe("touch shell", () => {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow).toBeLessThanOrEqual(0);
 
-    const downloadPromise = page.waitForEvent("download");
-    await messenger.locator('[data-messenger-shortcut="cv"]').tap();
-    expect((await downloadPromise).suggestedFilename()).toContain(".pdf");
+    await expectCvTab(page, () => messenger.locator('[data-messenger-shortcut="cv"]').tap());
   });
 });

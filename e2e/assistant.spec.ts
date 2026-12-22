@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { assistantBubble, assistantCharacter, gotoDesktop, windowById } from "./helpers";
+import { assistantBubble, assistantCharacter, gotoDesktop, windowById, expectCvTab } from "./helpers";
 
 /** Greeting delay (2.5s) + idle-time lazy load, with headroom. */
 const APPEAR_TIMEOUT = 10_000;
@@ -32,7 +32,7 @@ test.describe("mini Douglas assistant", () => {
     await expect(assistantCharacter(page)).toHaveCount(0);
   });
 
-  test("answers a search offline and downloads the CV from the answer", async ({ page }) => {
+  test("answers a search offline and opens the CV from the answer", async ({ page }) => {
     await gotoDesktop(page, "en", { assistant: true });
     const bubble = assistantBubble(page);
     await expect(bubble).toBeVisible({ timeout: APPEAR_TIMEOUT });
@@ -41,9 +41,7 @@ test.describe("mini Douglas assistant", () => {
     await bubble.getByRole("button", { name: "Search" }).click();
     await expect(bubble).toHaveAttribute("data-message", "answer");
 
-    const downloadPromise = page.waitForEvent("download");
-    await bubble.locator('[data-assistant-action="downloadCv"]').click();
-    expect((await downloadPromise).suggestedFilename()).toContain(".pdf");
+    await expectCvTab(page, () => bubble.locator('[data-assistant-action="openCv"]').click());
   });
 
   test("Esc closes the bubble first, then the window", async ({ page }) => {

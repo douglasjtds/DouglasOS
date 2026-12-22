@@ -13,21 +13,21 @@ type Translate = ReturnType<typeof useTranslations>;
 
 /** Kind of file the icon pretends to be. */
 function typeKey(l: LauncherConfig): string {
-  if (l.kind === "download") return "download";
+  if (l.kind === "document") return "document";
   if (l.kind === "link") return l.external ? "link" : "mail";
   return l.id === "recycle-bin" ? "system" : "app";
 }
 
 /** What opening it does. */
 function opensKey(l: LauncherConfig): string {
-  if (l.kind === "download") return "opensDownload";
+  if (l.kind === "document") return "opensTab";
   if (l.kind === "link") return l.external ? "opensTab" : "opensMail";
   return "opensWindow";
 }
 
 /** One-line description, from the copy every other surface already uses. */
 function description(l: LauncherConfig, t: Translate): string {
-  if (l.kind === "download") return t("resume.download");
+  if (l.kind === "document") return t("resume.view");
   if (l.kind === "link") return t(`links.${l.id}.description`);
   return t(`apps.${l.id}.description`);
 }

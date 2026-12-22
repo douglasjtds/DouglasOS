@@ -8,10 +8,6 @@ import { Z_BASE, useWindowStore } from "@/lib/store/windowStore";
 import { useShellStore } from "@/lib/store/shellStore";
 import { useEasterEggStore } from "@/lib/store/easterEggStore";
 
-const downloadSpy = vi.fn();
-vi.mock("@/lib/download", () => ({
-  downloadFile: (...args: unknown[]) => downloadSpy(...args),
-}));
 const openLinkSpy = vi.fn();
 vi.mock("@/lib/openLink", () => ({
   openLink: (...args: unknown[]) => openLinkSpy(...args),
@@ -23,7 +19,6 @@ const route = () => {
 };
 
 beforeEach(() => {
-  downloadSpy.mockClear();
   openLinkSpy.mockClear();
   useWindowStore.setState({ windows: {}, order: [], focusedId: null, topZ: Z_BASE, openCount: 0 });
   useShellStore.setState({ phase: "desktop", startMenuOpen: false, dialog: { kind: "run" } });
@@ -32,11 +27,11 @@ beforeEach(() => {
 describe("Run dialog", () => {
   const field = () => screen.getByRole("combobox", { name: "Open:" });
 
-  it("focuses the Open: field; 'cv' + Enter downloads the CV and closes", async () => {
+  it("focuses the Open: field; 'cv' + Enter opens the CV and closes", async () => {
     renderWithIntl(<RunDialog />);
     expect(field()).toHaveFocus();
     await userEvent.type(field(), "cv{Enter}");
-    expect(downloadSpy).toHaveBeenCalledWith("/resume.pdf", expect.any(String));
+    expect(openLinkSpy).toHaveBeenCalledWith("/resume.pdf", true);
     expect(useShellStore.getState().dialog).toBeNull();
   });
 

@@ -11,10 +11,10 @@ import { useShellStore } from "@/lib/store/shellStore";
 import { Z_BASE, useWindowStore } from "@/lib/store/windowStore";
 import { ASSISTANT_TIMING, greetingMessage } from "@/lib/assistant/script";
 import { bubbleRect } from "@/lib/assistant/layout";
-import { downloadFile } from "@/lib/download";
+import { openLink } from "@/lib/openLink";
 import { FEATURED_PROJECT_SLUG } from "@/lib/content/projects";
 
-vi.mock("@/lib/download", () => ({ downloadFile: vi.fn() }));
+vi.mock("@/lib/openLink", () => ({ openLink: vi.fn() }));
 
 const motion = vi.hoisted(() => ({ reduced: false }));
 vi.mock("@/hooks/useReducedMotion", () => ({ useReducedMotion: () => motion.reduced }));
@@ -29,7 +29,7 @@ function greet() {
 
 describe("Assistant", () => {
   beforeEach(() => {
-    vi.mocked(downloadFile).mockClear();
+    vi.mocked(openLink).mockClear();
     motion.reduced = false;
     useAssistantStore.getState().stopDance({ quiet: true });
     useAssistantStore.setState(initialAssistantState(null));
@@ -70,11 +70,11 @@ describe("Assistant", () => {
     expect(useAssistantStore.getState().fired).toContain("projects");
   });
 
-  it('"Download the CV" reuses the download helper', async () => {
+  it('"View the CV" opens it in a new tab', async () => {
     renderWithIntl(<Assistant />);
     greet();
-    await userEvent.click(screen.getByRole("button", { name: "Download the CV" }));
-    expect(downloadFile).toHaveBeenCalledWith("/resume.pdf", expect.stringContaining(".pdf"));
+    await userEvent.click(screen.getByRole("button", { name: "View the CV" }));
+    expect(openLink).toHaveBeenCalledWith("/resume.pdf", true);
   });
 
   it('"Show me another tip" swaps the line', async () => {

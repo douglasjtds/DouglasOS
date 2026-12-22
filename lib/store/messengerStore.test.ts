@@ -59,7 +59,7 @@ describe("messengerStore", () => {
     store().queueReply(replyToText("cv")!);
     store().deliverNext();
     const [message] = store().messages;
-    expect(message).toMatchObject({ from: "douglas", textKey: "messenger.replies.cv", actions: [{ kind: "downloadCv" }] });
+    expect(message).toMatchObject({ from: "douglas", textKey: "messenger.replies.cv", actions: [{ kind: "openCv" }] });
   });
 
   it("skips a TODO line without posting it", () => {

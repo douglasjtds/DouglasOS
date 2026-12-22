@@ -10,7 +10,7 @@ export const PROFILE = {
   whatsapp: "https://wa.me/5531991848090?text=Hey%20Douglas!",
 } as const;
 
-/** The CV download (`public/resume.pdf`), shared by the launcher and the text version. */
+/** The CV (`public/resume.pdf`, opened in a new tab), shared by the launcher and the text version. */
 export const RESUME = {
   href: "/resume.pdf",
   filename: "Douglas-Tertuliano-CV.pdf",

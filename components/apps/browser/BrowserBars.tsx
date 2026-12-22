@@ -18,7 +18,7 @@ export interface BrowserActions {
   newTab: () => void;
   closeTab: () => void;
   openReal: (() => void) | null;
-  downloadCv: () => void;
+  openCv: () => void;
   contact: () => void;
   close: () => void;
 }
@@ -50,7 +50,7 @@ function FileItems({ actions, Item }: { actions: BrowserActions; Item: MenuItem 
           {t("openReal")}
         </Item>
       )}
-      {entry(ResumeIcon, t("downloadCv"), actions.downloadCv, "cv")}
+      {entry(ResumeIcon, t("openCv"), actions.openCv, "cv")}
       {entry(ContactIcon, t("contact"), actions.contact, "contact")}
     </>
   );

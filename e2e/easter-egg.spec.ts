@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { gotoDesktop, startButton, startItem, windowById, windows } from "./helpers";
+import { gotoDesktop, startButton, startItem, windowById, windows, expectCvTab } from "./helpers";
 
 /**
  * "DON'T OPEN THIS.exe" (stage 10) from Start → All Programs → Accessories.
@@ -71,9 +71,7 @@ test.describe("DON'T OPEN THIS.exe", () => {
 
     await openEgg(page);
     await expect(egg(page)).toHaveAttribute("data-easter-egg", "scramble");
-    const download = page.waitForEvent("download");
-    await page.locator('[data-egg-action="cv"]').click();
-    expect((await download).suggestedFilename()).toBe("Douglas-Tertuliano-CV.pdf");
+    await expectCvTab(page, () => page.locator('[data-egg-action="cv"]').click());
     await expect(egg(page)).toHaveCount(0);
   });
 

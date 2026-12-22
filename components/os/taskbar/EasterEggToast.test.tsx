@@ -127,7 +127,7 @@ describe("EasterEggToast", () => {
       fireEvent.click(screen.getByRole("button", { name: "Close" }));
       const reward = document.querySelector("[data-easter-egg-reward]");
       expect(reward).toHaveTextContent("You found them all!");
-      expect(reward?.querySelector('[data-assistant-action="downloadCv"]')).not.toBeNull();
+      expect(reward?.querySelector('[data-assistant-action="openCv"]')).not.toBeNull();
       fireEvent.click(screen.getByRole("button", { name: "Close" }));
       expect(eggs().pending).toEqual([]);
     });

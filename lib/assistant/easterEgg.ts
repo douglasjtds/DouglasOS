@@ -10,7 +10,7 @@ import type { EasterEggId } from "@/lib/easterEgg";
  */
 export const EASTER_EGG_MESSAGE_ID = "dont-open-this";
 
-const CV: ShellAction = { kind: "downloadCv" };
+const CV: ShellAction = { kind: "openCv" };
 const CONTACT: ShellAction = { kind: "openApp", app: "contact" };
 
 /** Shortcuts per egg: CV and Contact always, ordered by the egg's punchline. */

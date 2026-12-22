@@ -18,6 +18,7 @@ import {
   type LauncherConfig,
 } from "@/lib/apps/registry";
 import { launch } from "@/lib/apps/launch";
+import { downloadFile } from "@/lib/download";
 import { useDesktopStore, type DesktopItemId } from "@/lib/store/desktopStore";
 import { useShellStore } from "@/lib/store/shellStore";
 import { useEasterEggStore } from "@/lib/store/easterEggStore";
@@ -183,6 +184,12 @@ export function Desktop() {
 
   function menuFor(id: DesktopItemId): IconMenuItem[] {
     const items: IconMenuItem[] = [{ id: "open", label: t("menu.open"), primary: true, onSelect: () => open(id) }];
+    // Opening the CV shows it in a new tab; Download keeps the save-the-file path.
+    const launcher = getLauncher(id);
+    if (launcher.kind === "document") {
+      const { href, download } = launcher;
+      items.push({ id: "download", label: t("menu.download"), onSelect: () => downloadFile(href, download) });
+    }
     if (id !== RECYCLE_BIN_ID) items.push({ id: "delete", label: t("menu.delete"), onSelect: () => deleteFrom(id) });
     // "Rename" reaches the F2 joke without a keyboard (phones: press and hold).
     items.push({ id: "rename", label: t("menu.rename"), onSelect: () => showProtected(id) });

@@ -116,7 +116,7 @@ test.describe("easter eggs", () => {
     // mini Douglas was dismissed ("Not now"), so the toast carries his reward line.
     const reward = page.locator("[data-easter-egg-reward]");
     await expect(reward).toBeVisible();
-    await expect(reward.locator('[data-assistant-action="downloadCv"]')).toBeVisible();
+    await expect(reward.locator('[data-assistant-action="openCv"]')).toBeVisible();
     await reward.locator('[data-assistant-action="open-display"]').click();
     await expect(reward).toHaveCount(0);
 

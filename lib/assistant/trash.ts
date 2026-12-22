@@ -46,7 +46,7 @@ export const TRASH_MESSAGE_ID = "trash";
 /** How many times each line key was already used this session (rotation). */
 export type TrashLineCounts = Readonly<Record<string, number>>;
 
-const CV: ShellAction = { kind: "downloadCv" };
+const CV: ShellAction = { kind: "openCv" };
 const CONTACT: ShellAction = { kind: "openApp", app: "contact" };
 
 /** Apps whose rescue line also offers to open them (they have a shortcut label). */

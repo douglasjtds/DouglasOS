@@ -1,4 +1,4 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, type Page, type Route } from "@playwright/test";
 
 /**
  * Land on the desktop shell with boot + logon out of the way.
@@ -107,4 +107,29 @@ export function paintPixel(page: Page, x: number, y: number) {
       (canvas: HTMLCanvasElement, [px, py]) => [...canvas.getContext("2d")!.getImageData(px, py, 1, 1).data],
       [x, y],
     );
+}
+
+/**
+ * Run `act` and check it opened the CV (`/resume.pdf`) in a new tab, the way
+ * every CV entry point works (downloading is the icon menu's Download).
+ * Headless browsers have no PDF viewer and would turn the navigation into a
+ * download, so the PDF is stubbed with a tiny HTML page while `act` runs (as
+ * `links.spec.ts` stubs the external sites). The new tab is closed afterwards.
+ */
+export async function expectCvTab(page: Page, act: () => Promise<void>) {
+  const context = page.context();
+  const pdf = /\/resume\.pdf$/;
+  const stub = (route: Route) => route.fulfill({ status: 200, contentType: "text/html", body: "<title>cv</title>" });
+  await context.route(pdf, stub);
+  try {
+    const tabPromise = context.waitForEvent("page");
+    await act();
+    const tab = await tabPromise;
+    await expect.poll(() => tab.url()).toMatch(pdf);
+    // noopener: the CV tab can't reach back into the portfolio.
+    expect(await tab.evaluate(() => window.opener)).toBeNull();
+    await tab.close();
+  } finally {
+    await context.unroute(pdf, stub);
+  }
 }

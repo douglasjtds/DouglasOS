@@ -14,7 +14,7 @@ export type ShellAction =
   /** Open (or focus) an app window. `projects` opens the Explorer home. */
   | { kind: "openApp"; app: AppId }
   /** Download `public/resume.pdf` (same path as the desktop icon). */
-  | { kind: "downloadCv" };
+  | { kind: "openCv" };
 
 /** Perform a shell action through the same launcher every surface uses. */
 export function runShellAction(action: ShellAction): void {
@@ -25,13 +25,13 @@ export function runShellAction(action: ShellAction): void {
     case "openApp":
       launch(action.app, action.app === "projects" ? { route: PROJECTS_HOME_ROUTE } : undefined);
       return;
-    case "downloadCv":
+    case "openCv":
       launch("resume");
   }
 }
 
 const CONTACT: ShellAction = { kind: "openApp", app: "contact" };
-const CV: ShellAction = { kind: "downloadCv" };
+const CV: ShellAction = { kind: "openCv" };
 const PROJECT_LIST: ShellAction = { kind: "openApp", app: "projects" };
 
 /** Shortcuts offered for each intent, most relevant first. */

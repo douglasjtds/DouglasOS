@@ -11,7 +11,7 @@ export function completionMessage(): AssistantMessage {
     id: "eggsComplete",
     titleKey: "assistant.messages.eggsComplete.title",
     textKey: "assistant.messages.eggsComplete.text",
-    actions: [{ kind: "downloadCv" }, { kind: "openApp", app: "display" }, { kind: "openApp", app: "contact" }],
+    actions: [{ kind: "openCv" }, { kind: "openApp", app: "display" }, { kind: "openApp", app: "contact" }],
   };
 }
 

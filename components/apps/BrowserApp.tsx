@@ -119,7 +119,7 @@ export default function BrowserApp() {
 
   const pageActions: PageActions = {
     open,
-    downloadCv: () => launch("resume"),
+    openCv: () => launch("resume"),
     contact: () => launch("contact"),
   };
   const actions: BrowserActions = {
@@ -230,7 +230,7 @@ export default function BrowserApp() {
           <>
             <AlertDialog.Action asChild>
               <Button data-too-many-cv onClick={() => launch("resume")}>
-                {t("tooMany.downloadCv")}
+                {t("tooMany.openCv")}
               </Button>
             </AlertDialog.Action>
             <AlertDialog.Cancel asChild>

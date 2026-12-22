@@ -86,7 +86,7 @@ export function AccessDeniedEgg({ dismiss, act }: EggProps) {
               <Button data-egg-action="contact" onClick={() => act({ kind: "openApp", app: "contact" })} className="max-md:h-touch-target">
                 {t("contact")}
               </Button>
-              <Button data-egg-action="cv" onClick={() => act({ kind: "downloadCv" })} className="max-md:h-touch-target">
+              <Button data-egg-action="cv" onClick={() => act({ kind: "openCv" })} className="max-md:h-touch-target">
                 {t("cv")}
               </Button>
               <Button ref={okRef} variant="primary" data-egg-action="ok" onClick={dismiss} className="max-md:h-touch-target">

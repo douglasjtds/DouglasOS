@@ -9,7 +9,7 @@ import { RealNotFoundDiscovery } from "@/components/os/easter-egg/RealNotFoundDi
 /**
  * The site's real 404 page (stage 10): the same DouglasOS blue screen as
  * egg A, server-rendered with plain links because there's no shell here —
- * Download CV (`public/resume.pdf`), Talk to Douglas (the home page with
+ * View CV (`public/resume.pdf`, new tab), Talk to Douglas (the home page with
  * `#open=contact`, which opens the Contact window once the shell mounts) and
  * Back to desktop (the locale's home).
  */
@@ -26,7 +26,7 @@ export function NotFoundPage() {
         variant="page"
         actions={
           <>
-            <a href={RESUME.href} download={RESUME.filename} data-not-found-action="cv" className={blueScreenActionClass}>
+            <a href={RESUME.href} target="_blank" rel="noopener noreferrer" data-not-found-action="cv" className={blueScreenActionClass}>
               {t("cv")}
             </a>
             <a href={`${home}${openHash("contact")}`} data-not-found-action="contact" className={blueScreenActionClass}>

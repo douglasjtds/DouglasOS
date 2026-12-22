@@ -1,17 +1,14 @@
 import { test, expect } from "@playwright/test";
-import { gotoDesktop, startButton, startItem, windowById, windows } from "./helpers";
+import { gotoDesktop, startButton, startItem, windowById, windows, expectCvTab } from "./helpers";
 
 test.describe("Start menu", () => {
   test.beforeEach(async ({ page }) => {
     await gotoDesktop(page);
   });
 
-  test("Start → Résumé (CV) downloads the PDF", async ({ page }) => {
+  test("Start → Résumé (CV) opens the PDF in a new tab", async ({ page }) => {
     await startButton(page).click();
-    const downloadPromise = page.waitForEvent("download");
-    await page.locator('[data-start-column="right"] [data-start-item="resume"]').click();
-    const download = await downloadPromise;
-    expect(download.suggestedFilename()).toBe("Douglas-Tertuliano-CV.pdf");
+    await expectCvTab(page, () => page.locator('[data-start-column="right"] [data-start-item="resume"]').click());
     await expect(page.getByRole("menu")).toHaveCount(0);
   });
 

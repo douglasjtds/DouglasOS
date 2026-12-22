@@ -6,7 +6,7 @@ import type { RunTarget } from "@/lib/run/resolver";
 /**
  * Perform a Run / palette target through the launcher every surface uses.
  * Returns the id of the window it opened or focused (so the caller can move
- * focus there), or null when nothing windowed happened (CV download, external
+ * focus there), or null when nothing windowed happened (CV opened in a new tab, external
  * link, fun command — the caller handles those itself).
  */
 export function executeRunTarget(target: RunTarget): AppId | null {

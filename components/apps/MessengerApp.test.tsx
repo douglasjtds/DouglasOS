@@ -5,12 +5,12 @@ import { renderWithIntl } from "@/test/renderWithIntl";
 import MessengerApp from "@/components/apps/MessengerApp";
 import { initialMessengerData, useMessengerStore } from "@/lib/store/messengerStore";
 import { Z_BASE, useWindowStore } from "@/lib/store/windowStore";
-import { downloadFile } from "@/lib/download";
+import { openLink } from "@/lib/openLink";
 import { PROFILE } from "@/lib/profile";
 import { MESSENGER_TIMING } from "@/lib/messenger/engine";
 import { usePlaybackStore } from "@/lib/store/playbackStore";
 
-vi.mock("@/lib/download", () => ({ downloadFile: vi.fn() }));
+vi.mock("@/lib/openLink", () => ({ openLink: vi.fn() }));
 
 const motion = vi.hoisted(() => ({ reduced: true }));
 vi.mock("@/hooks/useReducedMotion", () => ({ useReducedMotion: () => motion.reduced }));
@@ -37,7 +37,7 @@ async function openConversation() {
 describe("MessengerApp", () => {
   beforeEach(() => {
     motion.reduced = true;
-    vi.mocked(downloadFile).mockClear();
+    vi.mocked(openLink).mockClear();
     useMessengerStore.setState(initialMessengerData());
     useWindowStore.setState({ windows: {}, order: [], focusedId: null, topZ: Z_BASE, openCount: 0 });
     useWindowStore.getState().openWindow("messenger");
@@ -70,7 +70,7 @@ describe("MessengerApp", () => {
     const replies = screen.getByRole("group", { name: "Suggested replies" });
     expect(within(replies).getAllByRole("button").map((b) => b.textContent)).toEqual([
       "See projects",
-      "Download CV",
+      "View CV",
       "Tech stack",
       "Availability",
       "Leave a message",
@@ -82,14 +82,14 @@ describe("MessengerApp", () => {
     expect(within(log()).getAllByText(/looking around my portfolio/)).toHaveLength(1);
   });
 
-  it('the "Download CV" quick reply downloads right away', async () => {
+  it('the "View CV" quick reply opens it right away', async () => {
     await openConversation();
     const replies = screen.getByRole("group", { name: "Suggested replies" });
-    await userEvent.click(within(replies).getByRole("button", { name: "Download CV" }));
-    expect(downloadFile).toHaveBeenCalledWith("/resume.pdf", expect.stringContaining(".pdf"));
+    await userEvent.click(within(replies).getByRole("button", { name: "View CV" }));
+    expect(openLink).toHaveBeenCalledWith("/resume.pdf", true);
     await flush();
     expect(log()).toHaveTextContent("You say:Can I have your CV?");
-    expect(log()).toHaveTextContent("the download should have started");
+    expect(log()).toHaveTextContent("it should have opened in a new tab");
   });
 
   it("answers free text through the matcher and its buttons open windows", async () => {
@@ -106,8 +106,8 @@ describe("MessengerApp", () => {
     await openConversation();
     await userEvent.type(screen.getByLabelText("Your message"), "cv{Enter}");
     await flush();
-    await userEvent.click(screen.getByRole("button", { name: "Download the CV (PDF)" }));
-    expect(downloadFile).toHaveBeenCalledTimes(1);
+    await userEvent.click(screen.getByRole("button", { name: "View the CV (PDF)" }));
+    expect(openLink).toHaveBeenCalledWith("/resume.pdf", true);
   });
 
   it("Shift+Enter adds a line instead of sending; Send is disabled while empty", async () => {
@@ -124,7 +124,7 @@ describe("MessengerApp", () => {
     await userEvent.click(document.querySelector<HTMLElement>('[data-messenger-shortcut="contact"]')!);
     expect(useWindowStore.getState().focusedId).toBe("contact");
     await userEvent.click(document.querySelector<HTMLElement>('[data-messenger-shortcut="cv"]')!);
-    expect(downloadFile).toHaveBeenCalledTimes(1);
+    expect(openLink).toHaveBeenCalledWith("/resume.pdf", true);
   });
 
   it("leaving a message builds real mailto / wa.me links, then Douglas thanks the visitor", async () => {

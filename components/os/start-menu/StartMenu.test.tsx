@@ -8,10 +8,6 @@ import { useShellStore } from "@/lib/store/shellStore";
 import { PROJECTS } from "@/lib/content/projects";
 import { useEasterEggStore } from "@/lib/store/easterEggStore";
 
-const downloadSpy = vi.fn();
-vi.mock("@/lib/download", () => ({
-  downloadFile: (...args: unknown[]) => downloadSpy(...args),
-}));
 const openLinkSpy = vi.fn();
 vi.mock("@/lib/openLink", () => ({
   openLink: (...args: unknown[]) => openLinkSpy(...args),
@@ -23,7 +19,6 @@ const startButton = () => screen.getByRole("button", { name: "Start", hidden: tr
 
 describe("StartMenu", () => {
   beforeEach(() => {
-    downloadSpy.mockClear();
     useWindowStore.setState({ windows: {}, order: [], focusedId: null, topZ: Z_BASE, openCount: 0 });
     useShellStore.setState({ phase: "desktop", startMenuOpen: false, dialog: null });
   });
@@ -51,11 +46,11 @@ describe("StartMenu", () => {
     expect(screen.queryByRole("menu")).not.toBeInTheDocument();
   });
 
-  it("Résumé (CV) downloads the PDF and closes the menu", async () => {
+  it("Résumé (CV) opens the PDF in a new tab and closes the menu", async () => {
     renderWithIntl(<StartMenu />);
     await userEvent.click(startButton());
     await userEvent.click(screen.getByRole("menuitem", { name: "Résumé (CV)" }));
-    expect(downloadSpy).toHaveBeenCalledWith("/resume.pdf", "Douglas-Tertuliano-CV.pdf");
+    expect(openLinkSpy).toHaveBeenCalledWith("/resume.pdf", true);
     expect(useWindowStore.getState().windows).toEqual({});
     expect(screen.queryByRole("menu")).not.toBeInTheDocument();
   });
