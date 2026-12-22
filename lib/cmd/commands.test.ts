@@ -77,7 +77,7 @@ describe("runCommand", () => {
     expect(run("type nope.txt").output[0]).toBe(en("apps.cmd.errors.notFound", { path: "nope.txt" }));
   });
 
-  it("start resume.pdf downloads the CV; start gasolinha.txt opens it in the Explorer", () => {
+  it("start resume.pdf opens the CV; start gasolinha.txt opens it in the Explorer", () => {
     expect(run("start resume.pdf").effects).toEqual([
       { kind: "run", target: { kind: "launcher", id: "resume" } },
     ]);

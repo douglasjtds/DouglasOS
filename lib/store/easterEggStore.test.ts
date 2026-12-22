@@ -92,7 +92,7 @@ describe("completion reward", () => {
     expect(deliverCompletionReward()).toBe("assistant");
     const said = useAssistantStore.getState().queue[0];
     expect(said.id).toBe("eggsComplete");
-    expect(said.actions[0]).toEqual({ kind: "downloadCv" });
+    expect(said.actions[0]).toEqual({ kind: "openCv" });
   });
 
   it("falls back to the toast's own balloon after 'Not now'", () => {

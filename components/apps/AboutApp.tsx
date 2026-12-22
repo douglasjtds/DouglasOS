@@ -71,7 +71,7 @@ export default function AboutApp() {
 
       <div className="flex flex-wrap items-center gap-3">
         <Button variant="primary" onClick={() => launch("resume")}>
-          {t("downloadCv")}
+          {t("openCv")}
         </Button>
         <Button variant="link" onClick={() => launch("contact")}>
           {t("contactLink")}

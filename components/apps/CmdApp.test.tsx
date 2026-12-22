@@ -7,9 +7,9 @@ import { renderWithIntl } from "@/test/renderWithIntl";
 import { MESSAGES } from "@/messages";
 import { Z_BASE, useWindowStore } from "@/lib/store/windowStore";
 
-const downloadSpy = vi.fn();
-vi.mock("@/lib/download", () => ({
-  downloadFile: (...args: unknown[]) => downloadSpy(...args),
+const openLinkSpy = vi.fn();
+vi.mock("@/lib/openLink", () => ({
+  openLink: (...args: unknown[]) => openLinkSpy(...args),
 }));
 
 const mobile = vi.hoisted(() => ({ value: false }));
@@ -22,7 +22,7 @@ const log = () => screen.getByRole("log");
 const prompt = () => document.querySelector("[data-cmd-prompt]")?.textContent;
 
 beforeEach(() => {
-  downloadSpy.mockClear();
+  openLinkSpy.mockClear();
   mobile.value = false;
   useWindowStore.setState({ windows: {}, order: [], focusedId: null, topZ: Z_BASE, openCount: 0 });
 });
@@ -104,10 +104,10 @@ describe("CmdApp", () => {
     expect(log()).toHaveTextContent("<b>hi</b>");
   });
 
-  it("start resume.pdf triggers the CV download", async () => {
+  it("start resume.pdf opens the CV in a new tab", async () => {
     renderWithIntl(<CmdApp />);
     await userEvent.type(input(), "start resume.pdf{Enter}");
-    expect(downloadSpy).toHaveBeenCalledWith("/resume.pdf", expect.any(String));
+    expect(openLinkSpy).toHaveBeenCalledWith("/resume.pdf", true);
   });
 
   it("uses PT copy when the locale is pt", async () => {
@@ -127,7 +127,7 @@ describe("CmdApp", () => {
     const chips = screen.getByRole("toolbar", { name: "Quick commands" });
     expect(chips).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "cv" }));
-    expect(downloadSpy).toHaveBeenCalledWith("/resume.pdf", expect.any(String));
+    expect(openLinkSpy).toHaveBeenCalledWith("/resume.pdf", true);
     expect(log()).toHaveTextContent("C:\\DouglasOS> cv");
   });
 

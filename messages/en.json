@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "DouglasOS — Douglas Tertuliano, AI-First Fullstack Developer",
-    "description": "The interactive portfolio of Douglas Tertuliano — AI-First Fullstack Developer with 8 years across .NET, Node.js and React, specialized in Threat Intelligence and fraud detection. Explore DouglasOS, download the CV, get in touch."
+    "description": "The interactive portfolio of Douglas Tertuliano — AI-First Fullstack Developer with 8 years across .NET, Node.js and React, specialized in Threat Intelligence and fraud detection. Explore DouglasOS, view the CV, get in touch."
   },
   "apps": {
     "about": {
@@ -28,7 +28,7 @@
           "value": "Threat Intelligence & fraud"
         }
       ],
-      "downloadCv": "Download CV",
+      "openCv": "View CV",
       "contactLink": "Get in touch",
       "statsTitle": "At a glance",
       "photoAlt": "Douglas smiling with a thumbs-up at his desk, his tabby cat sitting on his lap"
@@ -110,7 +110,7 @@
           "more": "More",
           "home": "Project list",
           "contact": "Contact Douglas",
-          "downloadCv": "Download CV",
+          "openCv": "View CV",
           "close": "Close"
         },
         "toolbar": {
@@ -364,7 +364,7 @@
         "newTab": "New tab",
         "closeTab": "Close tab",
         "openReal": "Open in a real tab",
-        "downloadCv": "Download CV",
+        "openCv": "View CV",
         "contact": "Contact Douglas",
         "close": "Close"
       },
@@ -420,14 +420,14 @@
           "body": "{title} is taking a while to answer in here. It may load faster in a real tab.",
           "button": "Open in a real tab"
         },
-        "downloadCv": "Download CV",
+        "openCv": "View CV",
         "contact": "Contact Douglas"
       },
       "tooMany": {
         "title": "Too many tabs",
         "body": "{count} tabs inside a browser inside a browser? Let's not overdo it. Close one first — or just go straight to the CV.",
         "ok": "Fair enough",
-        "downloadCv": "Download CV"
+        "openCv": "View CV"
       }
     },
     "messenger": {
@@ -703,7 +703,7 @@
         "type": "Prints a text file",
         "tree": "Draws the folder structure",
         "start": "Opens a file, app or game",
-        "cv": "Downloads Douglas's CV",
+        "cv": "Opens Douglas's CV in a new tab",
         "contact": "Shows how to reach Douglas",
         "msg": "Opens WhatsApp with your message to Douglas",
         "whoami": "Tells you who you are here",
@@ -768,7 +768,7 @@
       "progress": "Searching every folder for it",
       "done": "Search complete. That page isn't here, but the good stuff is:",
       "recovery": "Recovery options",
-      "cv": "Download CV",
+      "cv": "View CV",
       "contact": "Talk to Douglas",
       "desktop": "Back to desktop",
       "pageTitle": "404 · Page not found · DouglasOS"
@@ -776,7 +776,7 @@
     "scramble": {
       "title": "Everything's back in place",
       "text": "Well, almost everything: your CV is still waiting for you.",
-      "cv": "Download CV",
+      "cv": "View CV",
       "contact": "Contact",
       "close": "Close"
     },
@@ -807,7 +807,7 @@
   },
   "resume": {
     "title": "resume.pdf",
-    "download": "Download CV"
+    "view": "View CV"
   },
   "links": {
     "linkedin": {
@@ -838,6 +838,7 @@
     "label": "Desktop icons",
     "menu": {
       "open": "Open",
+      "download": "Download",
       "delete": "Delete",
       "rename": "Rename",
       "properties": "Properties",
@@ -854,7 +855,7 @@
     "start": "start",
     "startLabel": "Start",
     "quickLaunch": "Quick Launch",
-    "quickCv": "Download CV",
+    "quickCv": "View CV",
     "quickContact": "Contact",
     "windows": "Open windows",
     "tray": "Notification area",
@@ -929,7 +930,7 @@
     "suggestions": "Suggestions",
     "types": {
       "app": "Program",
-      "download": "Download",
+      "document": "Document",
       "link": "Link",
       "project": "Project"
     },
@@ -956,13 +957,12 @@
     "opens": "Opens:",
     "types": {
       "app": "Program",
-      "download": "PDF document",
+      "document": "PDF document",
       "link": "Internet shortcut",
       "mail": "E-mail shortcut",
       "system": "System folder"
     },
     "opensWindow": "In a window",
-    "opensDownload": "Downloads the file",
     "opensTab": "In a new browser tab",
     "opensMail": "In your mail app",
     "open": "Open",
@@ -993,7 +993,7 @@
     "actions": {
       "openProject": "Show me a project",
       "openProjectNamed": "Open {project}",
-      "downloadCv": "Download the CV",
+      "openCv": "View the CV",
       "nextTip": "Show me another tip",
       "dismiss": "Not now, thanks",
       "apps": {
@@ -1044,7 +1044,7 @@
     },
     "tips": {
       "singleClick": "Every icon here opens with a single click (or tap). No double-click ritual required.",
-      "quickLaunch": "See the two small buttons next to Start? One downloads my CV, the other opens Contact.",
+      "quickLaunch": "See the two small buttons next to Start? One opens my CV, the other opens Contact.",
       "addressBar": "My Projects works like a small browser: type a project name in the address bar and press Enter.",
       "aiWorkflow": "How I Work With AI is the part I'm proudest of: the tools and habits behind how I build software today.",
       "startMenu": "Lost? The Start menu has everything in one place, my CV included.",
@@ -1189,7 +1189,7 @@
       "nudgeTooSoon": "Easy there! Wait a few seconds before nudging again.",
       "quickReplies": "Suggested replies",
       "toolbar": "Shortcuts",
-      "downloadCv": "Download CV",
+      "openCv": "View CV",
       "contact": "Contact"
     },
     "form": {
@@ -1212,7 +1212,7 @@
         "say": "Can I see your projects?"
       },
       "cv": {
-        "label": "Download CV",
+        "label": "View CV",
         "say": "Can I have your CV?"
       },
       "skills": {
@@ -1237,7 +1237,7 @@
       }
     },
     "actions": {
-      "downloadCv": "Download the CV (PDF)",
+      "openCv": "View the CV (PDF)",
       "openProject": "Open {project}",
       "leaveMessage": "Leave a message",
       "apps": {
@@ -1265,7 +1265,7 @@
       "greeting": "Hi! I saw you're looking around my portfolio :)",
       "greetingFollowUp": "Ask me anything about my work, or pick one of the suggestions below. Want a real answer from me? Leave a message and it lands straight in my inbox.",
       "cv": "Sure! Here's my CV as a PDF. No sign-up, no tricks.",
-      "cvSent": "Done, the download should have started. If it didn't, here's the link again.",
+      "cvSent": "Done, it should have opened in a new tab. If it didn't, here's the link again.",
       "contact": "Let's talk! The quickest way is to leave me a message right here. LinkedIn, e-mail and WhatsApp are in Contact too.",
       "projects": "I write my projects up as case studies: the problem, my approach and the result. Want to take a look?",
       "project": "Good pick! {project} has its own case study. Want me to open it?",

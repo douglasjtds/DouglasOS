@@ -36,7 +36,7 @@ import {
   SpiderIcon,
 } from "@/components/icons/GameIcons";
 
-/** Apps that open as windows. `resume` is intentionally excluded (download). */
+/** Apps that open as windows. `resume` is intentionally excluded (a PDF opened in a new tab). */
 export type AppId =
   | "about"
   | "experience"
@@ -145,9 +145,10 @@ export interface WindowAppConfig {
   Content: LazyExoticComponent<ComponentType>;
 }
 
-export interface DownloadConfig {
+/** The CV: opens `href` in a new tab; `download` is the filename for the icon menu's Download. */
+export interface DocumentConfig {
   id: "resume";
-  kind: "download";
+  kind: "document";
   icon: IconComponent;
   onDesktop: true;
   href: string;
@@ -186,7 +187,7 @@ export interface ActionConfig {
   folder: ProgramFolder;
 }
 
-export type LauncherConfig = WindowAppConfig | DownloadConfig | LinkConfig | ActionConfig;
+export type LauncherConfig = WindowAppConfig | DocumentConfig | LinkConfig | ActionConfig;
 
 /**
  * Single source of truth for launchers. The order is the desktop's default
@@ -205,7 +206,7 @@ export const LAUNCHERS: LauncherConfig[] = [
   },
   {
     id: "resume",
-    kind: "download",
+    kind: "document",
     icon: ResumeIcon,
     onDesktop: true,
     href: RESUME.href,

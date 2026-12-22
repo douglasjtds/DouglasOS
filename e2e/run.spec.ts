@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { desktopIcon, gotoDesktop, startButton, startItem, windowById } from "./helpers";
+import { desktopIcon, gotoDesktop, startButton, startItem, windowById, expectCvTab } from "./helpers";
 import { mockYouTube } from "./fakeYouTube";
 
 function runDialog(page: Page) {
@@ -23,14 +23,11 @@ async function emptyDesktopPoint(page: Page) {
 }
 
 test.describe("Run…, command palette and desktop context menus (stage 7)", () => {
-  test("Start → Run… → 'cv' + Enter downloads the PDF", async ({ page }) => {
+  test("Start → Run… → 'cv' + Enter opens the PDF in a new tab", async ({ page }) => {
     await gotoDesktop(page);
     await openRunFromStart(page);
-    const downloadPromise = page.waitForEvent("download");
     await runField(page).fill("cv");
-    await runField(page).press("Enter");
-    const download = await downloadPromise;
-    expect(download.suggestedFilename()).toContain(".pdf");
+    await expectCvTab(page, () => runField(page).press("Enter"));
     await expect(runDialog(page)).toHaveCount(0);
   });
 

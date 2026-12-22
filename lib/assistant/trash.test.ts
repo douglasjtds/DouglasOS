@@ -53,12 +53,12 @@ describe("Recycle Bin rescue lines", () => {
 
   it("offers the CV first for the résumé, and Contact + CV for the links", () => {
     const cv = trashMessage(["resume"]);
-    expect(cv.actions[0]).toEqual({ kind: "downloadCv" });
-    expect(trashMessage(["github"]).actions).toEqual([{ kind: "openApp", app: "contact" }, { kind: "downloadCv" }]);
+    expect(cv.actions[0]).toEqual({ kind: "openCv" });
+    expect(trashMessage(["github"]).actions).toEqual([{ kind: "openApp", app: "contact" }, { kind: "openCv" }]);
     expect(trashMessage(["skills"]).actions[0]).toEqual({ kind: "openApp", app: "skills" });
     for (const id of DESKTOP_ICON_IDS) {
       const kinds = trashMessage([id]).actions.map((a) => a.kind);
-      expect(kinds).toContain("downloadCv");
+      expect(kinds).toContain("openCv");
     }
   });
 
@@ -71,7 +71,7 @@ describe("Recycle Bin rescue lines", () => {
 
     const withCv = trashMessage(["about", "resume"]);
     expect(withCv.textKey).toBe("assistant.trash.lines.cleanupWithCv.v1");
-    expect(withCv.actions[0]).toEqual({ kind: "downloadCv" });
+    expect(withCv.actions[0]).toEqual({ kind: "openCv" });
     // Duplicates don't inflate the count; a single unique id is not a batch.
     expect(trashMessage(["about", "about"]).textKey).toBe("assistant.trash.lines.about.v1");
   });

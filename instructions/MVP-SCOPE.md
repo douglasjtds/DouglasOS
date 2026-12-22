@@ -38,7 +38,7 @@
 | `projects.app` | Featured projects (Gasolinha, Wedding Post, optional others) | 2-3 projects with screenshots/descriptions; links to live or repo |
 | `skills.app` | Tech stack visually organized | Grouped by category (Backend, Frontend, Databases, Cloud, AI tools) |
 | `how-i-work-with-ai.app` | Narrative on AI-first approach | Concrete examples (Claude Code at Serasa, MCP usage, discovery process); localized |
-| `resume.pdf` icon | Triggers PDF download on click | Click → download starts; no window opens; uses up-to-date PDF |
+| `resume.pdf` icon | Opens the PDF in a new tab on click (Download in its context menu) | Click → PDF opens in a new tab; no window opens; right-click → Download saves it; uses up-to-date PDF |
 | `contact.app` | Links to LinkedIn, GitHub, email, WhatsApp | All links work; copy-to-clipboard for email; localized labels |
 | 3D background (light) **(v1.5: optional animated wallpaper)** | Ambient floating code/particles via R3F | Renders smoothly, doesn't block interaction, respects reduced-motion |
 | i18n EN/PT | All UI and content translated | Toggle switches instantly; URL reflects locale (`/en`, `/pt`); EN is default |
@@ -162,7 +162,7 @@
 2. Boot screen plays (2-3s)
 3. Desktop reveals with apps
 4. Visitor sees `resume.pdf` icon clearly
-5. Clicks icon → PDF download triggers
+5. Clicks icon → the PDF opens in a new tab (right-click → Download to save it)
 6. Visitor opens CV in their PDF reader
 7. Visitor optionally clicks `contact.app` for outreach info
 ```
@@ -306,7 +306,7 @@ The MVP is ready to launch when:
 | AI chat with an LLM | Out (cost, abuse) | **Still out** (cost and abuse). The assistant and the messenger are **scripted** — no LLM, no backend |
 | Easter eggs, sound, games | Out of MVP, "v1.5" | **In v1.5**, but they never get in the way of the CV or contact. Sound only when the user starts it |
 | Solitaire / other games | — | **In v1.5 (stage 12)**: Mines, Solitaire, FreeCell, Hearts, Spider Solitaire, Pinball — generic names, original art, no sound; All Programs ▸ Games + a desktop Games folder, never above the CTAs |
-| Terminal | v1.5 candidate | **Run… + command palette** (stage 7), then **cmd.exe** (stage 14): a read-only fake console over `C:\DouglasOS` (browse, read, open apps, download the CV) with hidden jokes — no real shell, no writes, no backend |
+| Terminal | v1.5 candidate | **Run… + command palette** (stage 7), then **cmd.exe** (stage 14): a read-only fake console over `C:\DouglasOS` (browse, read, open apps, open the CV) with hidden jokes — no real shell, no writes, no backend |
 
 ### Order of work
 

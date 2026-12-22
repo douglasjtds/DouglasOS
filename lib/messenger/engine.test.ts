@@ -77,7 +77,7 @@ describe("replyToText", () => {
   });
 
   it("maps intents to shell actions (CV, Contact, How I Work With AI)", () => {
-    expect(actions(replyToText("cv"))).toEqual([{ kind: "downloadCv" }]);
+    expect(actions(replyToText("cv"))).toEqual([{ kind: "openCv" }]);
     expect(actions(replyToText("contato"))).toContainEqual({ kind: "openApp", app: "contact" });
     expect(actions(replyToText("AI workflow"))).toEqual([{ kind: "openApp", app: "how-i-work-with-ai" }]);
     expect(actions(replyToText("projetos"))).toEqual([
@@ -95,8 +95,8 @@ describe("replyToText", () => {
 describe("quick replies", () => {
   it("the CV downloads right away (one click) and the line keeps a backup link", () => {
     const turn = quickReplyTurn("cv");
-    expect(turn.effect).toEqual({ kind: "downloadCv" });
-    expect(actions(turn.reply)).toContainEqual({ kind: "downloadCv" });
+    expect(turn.effect).toEqual({ kind: "openCv" });
+    expect(actions(turn.reply)).toContainEqual({ kind: "openCv" });
     expect(actions(turn.reply)).toContainEqual({ kind: "openApp", app: "contact" });
   });
 

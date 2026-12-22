@@ -83,7 +83,7 @@ export default function ProjectsApp() {
   const actions: ExplorerActions = {
     go,
     contact: () => launch("contact"),
-    downloadCv: () => launch("resume"),
+    openCv: () => launch("resume"),
     close: () => store().closeWindow(ID),
   };
 

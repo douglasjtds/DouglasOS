@@ -38,7 +38,7 @@ export interface RunSuggestion {
   /** Text Run puts in its field; it resolves back to this same target. */
   command: string;
   /** What kind of thing it is (drives the hint and the icon). */
-  type: "app" | "download" | "link" | "project";
+  type: "app" | "document" | "link" | "project";
 }
 
 /** Intent matches below this score are too weak to act on (e.g. "code"). */
@@ -96,7 +96,7 @@ export const LAUNCHER_ALIASES: Partial<Record<LauncherId, readonly string[]>> = 
 /** Launcher id → its suggestion type. */
 function launcherType(id: LauncherId): RunSuggestion["type"] {
   const launcher = LAUNCHERS.find((l) => l.id === id);
-  if (launcher?.kind === "download") return "download";
+  if (launcher?.kind === "document") return "document";
   if (launcher?.kind === "link") return "link";
   return "app";
 }
@@ -162,7 +162,7 @@ export function targetForAction(action: ShellAction): RunTarget {
       return { kind: "launcher", id: "projects", route: action.slug ?? FEATURED_PROJECT_SLUG };
     case "openApp":
       return { kind: "launcher", id: action.app };
-    case "downloadCv":
+    case "openCv":
       return { kind: "launcher", id: "resume" };
   }
 }

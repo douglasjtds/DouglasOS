@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { gotoDesktop, startButton, startItem, windowById } from "./helpers";
+import { expectCvTab, gotoDesktop, startButton, startItem, windowById } from "./helpers";
 
 /** cmd.exe (stage 14): opened through Run, driven by the keyboard. */
 
@@ -37,12 +37,10 @@ test.describe("cmd.exe", () => {
     await expect(input).toBeFocused();
   });
 
-  test("start resume.pdf downloads the CV", async ({ page }) => {
+  test("start resume.pdf opens the CV in a new tab", async ({ page }) => {
     const { input } = await openCmd(page);
-    const download = page.waitForEvent("download");
     await input.fill("start resume.pdf");
-    await input.press("Enter");
-    expect((await download).suggestedFilename()).toContain(".pdf");
+    await expectCvTab(page, () => input.press("Enter"));
   });
 
   test("sudo counts an easter egg (2 with the Run → cmd discovery)", async ({ page }) => {

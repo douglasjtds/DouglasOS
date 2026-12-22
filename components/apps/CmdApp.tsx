@@ -56,7 +56,7 @@ function performEffect(effect: CmdEffect) {
  * cmd.exe: a small, read-only command line over the portfolio. The engine
  * (`lib/cmd/commands.ts`) is pure; this component keeps the scrollback, the
  * current folder and the session history, and performs the effects (open an
- * app, download the CV, close the window…). Output is always rendered as
+ * app, open the CV, close the window…). Output is always rendered as
  * text nodes. Enter runs, ↑/↓ walk the history, Tab completes, Esc clears the
  * line, Ctrl+L clears the screen. Phones get chips for the main commands.
  */

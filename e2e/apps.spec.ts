@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { desktopIcon, gotoDesktop, startButton, startItem, windowById, windows } from "./helpers";
+import { desktopIcon, gotoDesktop, startButton, startItem, windowById, windows, expectCvTab } from "./helpers";
 
 const DESKTOP_APPS = [
   "about",
@@ -24,11 +24,16 @@ test.describe("app launchers", () => {
     });
   }
 
-  test("resume.pdf downloads instead of opening a window", async ({ page }) => {
+  test("resume.pdf opens in a new tab instead of a window", async ({ page }) => {
+    await expectCvTab(page, () => desktopIcon(page, "resume").click());
+    await expect(windows(page)).toHaveCount(0);
+  });
+
+  test("resume.pdf's context menu → Download still saves the file", async ({ page }) => {
+    await desktopIcon(page, "resume").click({ button: "right" });
     const downloadPromise = page.waitForEvent("download");
-    await desktopIcon(page, "resume").click();
-    const download = await downloadPromise;
-    expect(download.suggestedFilename()).toContain(".pdf");
+    await page.locator('[data-icon-menu-item="download"]').click();
+    expect((await downloadPromise).suggestedFilename()).toBe("Douglas-Tertuliano-CV.pdf");
     await expect(windows(page)).toHaveCount(0);
   });
 

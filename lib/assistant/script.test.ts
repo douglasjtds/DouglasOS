@@ -55,7 +55,7 @@ describe("assistant script", () => {
     expect(STANDARD_ACTIONS.map((a) => a.kind)).toEqual([
       "openProject",
       "openApp",
-      "downloadCv",
+      "openCv",
       "nextTip",
       "dismiss",
     ]);
@@ -71,7 +71,7 @@ describe("assistant script", () => {
   it("answers a search with the intent's shortcuts", () => {
     const answer = answerMessage(matchIntent("baixar currículo"));
     expect(answer.textKey).toBe("assistant.answers.cv");
-    expect(answer.actions[0]).toEqual({ kind: "downloadCv" });
+    expect(answer.actions[0]).toEqual({ kind: "openCv" });
   });
 
   it("answers a named project with that case study first", () => {
@@ -84,7 +84,7 @@ describe("assistant script", () => {
   it("falls back to the recruiter essentials", () => {
     const answer = answerMessage(matchIntent("banana"));
     expect(answer.textKey).toBe("assistant.answers.fallback");
-    expect(answer.actions.map((a) => a.kind)).toEqual(["openApp", "downloadCv", "openApp", "dismiss"]);
+    expect(answer.actions.map((a) => a.kind)).toEqual(["openApp", "openCv", "openApp", "dismiss"]);
   });
 
   it("names the featured project in the Explorer tip", () => {

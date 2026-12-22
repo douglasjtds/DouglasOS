@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { startButton, windowById } from "./helpers";
+import { startButton, windowById, expectCvTab } from "./helpers";
 
 /** The real 404 page (stage 10): the DouglasOS blue screen, localized, HTTP 404. */
 test.describe("404 page", () => {
@@ -13,9 +13,7 @@ test.describe("404 page", () => {
     );
     await expect(page).toHaveTitle("404 · Page not found · DouglasOS");
 
-    const download = page.waitForEvent("download");
-    await page.locator('[data-not-found-action="cv"]').click();
-    expect((await download).suggestedFilename()).toBe("Douglas-Tertuliano-CV.pdf");
+    await expectCvTab(page, () => page.locator('[data-not-found-action="cv"]').click());
 
     await expect(page.locator('[data-not-found-action="desktop"]')).toHaveAttribute("href", "/en");
   });

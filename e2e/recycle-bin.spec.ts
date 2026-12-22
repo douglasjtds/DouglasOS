@@ -104,7 +104,7 @@ test.describe("Recycle Bin + lasso", () => {
     }
     await expect(windows(page)).toHaveCount(0);
     // CV and Contact stay one click away from the line.
-    await expect(notice.locator('[data-assistant-action="downloadCv"]')).toBeVisible();
+    await expect(notice.locator('[data-assistant-action="openCv"]')).toBeVisible();
   });
 
   test("keyboard: Delete on the selected icon tells the same joke; the bin opens an empty window", async ({ page }) => {
@@ -113,7 +113,7 @@ test.describe("Recycle Bin + lasso", () => {
     await page.keyboard.press("Delete");
     const notice = trashNotice(page);
     await expect(notice).toContainText("Resgatado da Lixeira");
-    await expect(notice.locator('[data-assistant-action="downloadCv"]')).toBeVisible();
+    await expect(notice.locator('[data-assistant-action="openCv"]')).toBeVisible();
     await expect(desktopIcon(page, "resume")).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(notice).toHaveCount(0);

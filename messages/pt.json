@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "DouglasOS — Douglas Tertuliano, Desenvolvedor Fullstack AI-First",
-    "description": "O portfólio interativo de Douglas Tertuliano — Desenvolvedor Fullstack AI-First com 8 anos nos ecossistemas .NET, Node.js e React, especializado em Threat Intelligence e detecção de fraude. Explore o DouglasOS, baixe o CV, entre em contato."
+    "description": "O portfólio interativo de Douglas Tertuliano — Desenvolvedor Fullstack AI-First com 8 anos nos ecossistemas .NET, Node.js e React, especializado em Threat Intelligence e detecção de fraude. Explore o DouglasOS, veja o CV, entre em contato."
   },
   "apps": {
     "about": {
@@ -28,7 +28,7 @@
           "value": "Threat Intelligence e fraude"
         }
       ],
-      "downloadCv": "Baixar CV",
+      "openCv": "Ver CV",
       "contactLink": "Fale comigo",
       "statsTitle": "Em resumo",
       "photoAlt": "Douglas sorrindo e fazendo joinha na mesa de trabalho, com o gato rajado no colo"
@@ -110,7 +110,7 @@
           "more": "Mais",
           "home": "Lista de projetos",
           "contact": "Falar com o Douglas",
-          "downloadCv": "Baixar CV",
+          "openCv": "Ver CV",
           "close": "Fechar"
         },
         "toolbar": {
@@ -364,7 +364,7 @@
         "newTab": "Nova aba",
         "closeTab": "Fechar aba",
         "openReal": "Abrir numa aba de verdade",
-        "downloadCv": "Baixar CV",
+        "openCv": "Ver CV",
         "contact": "Falar com o Douglas",
         "close": "Fechar"
       },
@@ -420,14 +420,14 @@
           "body": "O {title} está demorando para responder aqui dentro. Numa aba de verdade ele pode abrir mais rápido.",
           "button": "Abrir numa aba de verdade"
         },
-        "downloadCv": "Baixar CV",
+        "openCv": "Ver CV",
         "contact": "Falar com o Douglas"
       },
       "tooMany": {
         "title": "Abas demais",
         "body": "{count} abas num navegador dentro do navegador? Vamos com calma. Feche uma primeiro — ou vá direto pro CV.",
         "ok": "Justo",
-        "downloadCv": "Baixar CV"
+        "openCv": "Ver CV"
       }
     },
     "messenger": {
@@ -692,7 +692,7 @@
         "Tudo aqui é uma cópia minúscula, somente leitura, do portfólio do Douglas.",
         "Digite help para ver os comandos que realmente funcionam.",
         "Leia a história dele com: type about.txt",
-        "Baixe o currículo com: start resume.pdf",
+        "Abra o currículo com: start resume.pdf",
         "Ou digite contact e diga olá."
       ],
       "help": {
@@ -703,7 +703,7 @@
         "type": "Mostra um arquivo de texto",
         "tree": "Desenha a estrutura de pastas",
         "start": "Abre um arquivo, app ou jogo",
-        "cv": "Baixa o currículo do Douglas",
+        "cv": "Abre o currículo do Douglas em uma nova aba",
         "contact": "Mostra como falar com o Douglas",
         "msg": "Abre o WhatsApp com a sua mensagem para o Douglas",
         "whoami": "Diz quem é você por aqui",
@@ -768,7 +768,7 @@
       "progress": "Procurando em todas as pastas",
       "done": "Busca concluída. A página não está aqui, mas o que interessa está:",
       "recovery": "Opções de recuperação",
-      "cv": "Baixar CV",
+      "cv": "Ver CV",
       "contact": "Falar com o Douglas",
       "desktop": "Voltar ao desktop",
       "pageTitle": "404 · Página não encontrada · DouglasOS"
@@ -776,7 +776,7 @@
     "scramble": {
       "title": "Tudo de volta no lugar",
       "text": "Bom, quase tudo: seu CV ainda está esperando por você.",
-      "cv": "Baixar CV",
+      "cv": "Ver CV",
       "contact": "Contato",
       "close": "Fechar"
     },
@@ -807,7 +807,7 @@
   },
   "resume": {
     "title": "curriculo.pdf",
-    "download": "Baixar CV"
+    "view": "Ver CV"
   },
   "links": {
     "linkedin": {
@@ -838,6 +838,7 @@
     "label": "Ícones da área de trabalho",
     "menu": {
       "open": "Abrir",
+      "download": "Baixar",
       "delete": "Excluir",
       "rename": "Renomear",
       "properties": "Propriedades",
@@ -854,7 +855,7 @@
     "start": "iniciar",
     "startLabel": "Iniciar",
     "quickLaunch": "Inicialização rápida",
-    "quickCv": "Baixar CV",
+    "quickCv": "Ver CV",
     "quickContact": "Contato",
     "windows": "Janelas abertas",
     "tray": "Área de notificação",
@@ -929,7 +930,7 @@
     "suggestions": "Sugestões",
     "types": {
       "app": "Programa",
-      "download": "Download",
+      "document": "Documento",
       "link": "Link",
       "project": "Projeto"
     },
@@ -956,13 +957,12 @@
     "opens": "Abre:",
     "types": {
       "app": "Programa",
-      "download": "Documento PDF",
+      "document": "Documento PDF",
       "link": "Atalho da internet",
       "mail": "Atalho de e-mail",
       "system": "Pasta do sistema"
     },
     "opensWindow": "Em uma janela",
-    "opensDownload": "Baixa o arquivo",
     "opensTab": "Em uma nova aba do navegador",
     "opensMail": "No seu app de e-mail",
     "open": "Abrir",
@@ -993,7 +993,7 @@
     "actions": {
       "openProject": "Me mostra um projeto",
       "openProjectNamed": "Abrir {project}",
-      "downloadCv": "Baixar o currículo",
+      "openCv": "Ver o currículo",
       "nextTip": "Mostrar outra dica",
       "dismiss": "Agora não, valeu",
       "apps": {
@@ -1044,7 +1044,7 @@
     },
     "tips": {
       "singleClick": "Aqui todo ícone abre com um clique só (ou um toque). Nada de ritual de clique duplo.",
-      "quickLaunch": "Viu os dois botõezinhos ao lado do Iniciar? Um baixa meu currículo, o outro abre o Contato.",
+      "quickLaunch": "Viu os dois botõezinhos ao lado do Iniciar? Um abre meu currículo, o outro abre o Contato.",
       "addressBar": "Meus Projetos funciona como um navegador: digite o nome de um projeto na barra de endereço e aperte Enter.",
       "aiWorkflow": "Como Trabalho com IA é a parte de que mais me orgulho: as ferramentas e os hábitos por trás de como eu construo software hoje.",
       "startMenu": "Se perdeu? O menu Iniciar tem tudo num lugar só, inclusive meu currículo.",
@@ -1189,7 +1189,7 @@
       "nudgeTooSoon": "Calma! Espere alguns segundos antes de chamar a atenção de novo.",
       "quickReplies": "Respostas sugeridas",
       "toolbar": "Atalhos",
-      "downloadCv": "Baixar CV",
+      "openCv": "Ver CV",
       "contact": "Contato"
     },
     "form": {
@@ -1212,7 +1212,7 @@
         "say": "Posso ver seus projetos?"
       },
       "cv": {
-        "label": "Baixar CV",
+        "label": "Ver CV",
         "say": "Pode me mandar seu currículo?"
       },
       "skills": {
@@ -1237,7 +1237,7 @@
       }
     },
     "actions": {
-      "downloadCv": "Baixar o CV (PDF)",
+      "openCv": "Ver o CV (PDF)",
       "openProject": "Abrir {project}",
       "leaveMessage": "Deixar um recado",
       "apps": {
@@ -1265,7 +1265,7 @@
       "greeting": "Oi! Vi que você está olhando meu portfólio :)",
       "greetingFollowUp": "Pergunte o que quiser sobre o meu trabalho ou escolha uma das sugestões abaixo. Quer uma resposta de verdade? Me deixa um recado que ele cai direto na minha caixa de entrada.",
       "cv": "Claro! Taí meu currículo em PDF. Sem cadastro, sem pegadinha.",
-      "cvSent": "Pronto, o download já deve ter começado. Se não começou, o link está aqui de novo.",
+      "cvSent": "Pronto, ele já deve ter aberto em uma nova aba. Se não abriu, o link está aqui de novo.",
       "contact": "Bora conversar! O jeito mais rápido é me deixar um recado aqui mesmo. LinkedIn, e-mail e WhatsApp também estão no Contato.",
       "projects": "Meus projetos estão escritos como estudos de caso: o problema, a minha abordagem e o resultado. Quer dar uma olhada?",
       "project": "Boa escolha! {project} tem um estudo de caso só dele. Quer que eu abra?",

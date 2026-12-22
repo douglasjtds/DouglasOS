@@ -6,7 +6,7 @@ import { useWindowStore } from "@/lib/store/windowStore";
 /**
  * Run a button under one of Douglas's lines (or a quick reply's effect):
  * the message form opens in place, everything else goes through the shared
- * shell launcher (windows, project routes, the CV download).
+ * shell launcher (windows, project routes, opening the CV).
  */
 export function runMessengerAction(action: MessengerAction): void {
   if (action.kind === "leaveMessage") {

@@ -72,10 +72,11 @@ describe("Desktop icons", () => {
     expect(icon("About Douglas")).toHaveAttribute("aria-selected", "true");
   });
 
-  it("downloads the CV on a single click of resume.pdf", async () => {
+  it("opens the CV in a new tab on a single click of resume.pdf", async () => {
     renderWithIntl(<Desktop />);
     await userEvent.click(icon("resume.pdf"));
-    expect(downloadSpy).toHaveBeenCalledWith("/resume.pdf", "Douglas-Tertuliano-CV.pdf");
+    expect(openLinkSpy).toHaveBeenCalledWith("/resume.pdf", true);
+    expect(downloadSpy).not.toHaveBeenCalled();
   });
 
   it("follows an external shortcut on a single click, without opening a window", async () => {
@@ -336,6 +337,20 @@ describe("Desktop: multi-select, lasso and the Recycle Bin (stage 6)", () => {
     await userEvent.click(del);
     expect(useDesktopStore.getState().rescue?.ids).toEqual(["contact"]);
     expect(useWindowStore.getState().windows.contact).toBeUndefined();
+  });
+
+  it("only resume.pdf's menu offers Download, which saves the file instead of opening it", async () => {
+    renderWithIntl(<Desktop />);
+    fireEvent.contextMenu(icon("resume.pdf"));
+    const items = (await screen.findAllByRole("menuitem")).map((i) => i.textContent);
+    expect(items.slice(0, 2)).toEqual(["Open", "Download"]);
+    await userEvent.click(screen.getByRole("menuitem", { name: "Download" }));
+    expect(downloadSpy).toHaveBeenCalledWith("/resume.pdf", "Douglas-Tertuliano-CV.pdf");
+    expect(openLinkSpy).not.toHaveBeenCalled();
+    await userEvent.keyboard("{Escape}");
+    fireEvent.contextMenu(icon("Contact"));
+    await screen.findByRole("menuitem", { name: "Open" });
+    expect(screen.queryByRole("menuitem", { name: "Download" })).toBeNull();
   });
 
   it("icon menu → Properties shows the app's description; Open launches it", async () => {

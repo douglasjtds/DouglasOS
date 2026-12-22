@@ -140,7 +140,7 @@ export function ScrambleEgg({ dismiss, act }: EggProps) {
         {t("text")}
       </p>
       <div className="flex flex-wrap justify-end gap-1.5">
-        <Button variant="primary" data-egg-action="cv" onClick={() => act({ kind: "downloadCv" })} className="max-md:h-touch-target">
+        <Button variant="primary" data-egg-action="cv" onClick={() => act({ kind: "openCv" })} className="max-md:h-touch-target">
           {t("cv")}
         </Button>
         <Button data-egg-action="contact" onClick={() => act({ kind: "openApp", app: "contact" })} className="max-md:h-touch-target">

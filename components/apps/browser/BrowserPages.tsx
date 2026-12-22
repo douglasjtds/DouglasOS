@@ -16,7 +16,7 @@ export const FRAME_TIMEOUT_MS = 15_000;
 /** What the in-page buttons can ask the browser to do. */
 export interface PageActions {
   open: (siteId: BrowserSiteId) => void;
-  downloadCv: () => void;
+  openCv: () => void;
   contact: () => void;
 }
 
@@ -26,8 +26,8 @@ function CtaRow({ actions, children }: { actions: PageActions; children?: ReactN
   return (
     <div className="flex flex-wrap gap-2">
       {children}
-      <Button data-browser-cta="cv" onClick={actions.downloadCv}>
-        {t("downloadCv")}
+      <Button data-browser-cta="cv" onClick={actions.openCv}>
+        {t("openCv")}
       </Button>
       <Button data-browser-cta="contact" onClick={actions.contact}>
         {t("contact")}

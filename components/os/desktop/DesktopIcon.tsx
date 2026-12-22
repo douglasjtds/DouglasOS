@@ -16,7 +16,7 @@ function iconHint(
   launcher: LauncherConfig,
   t: ReturnType<typeof useTranslations>,
 ): string | undefined {
-  if (launcher.kind === "download") return t("resume.download");
+  if (launcher.kind === "document") return t("resume.view");
   if (launcher.kind === "link") return t(`links.${launcher.id}.description`);
   return undefined;
 }
@@ -69,7 +69,7 @@ export function DesktopIcon({
       menuOpened.current = false;
       return;
     }
-    // A drag just ended on this icon — don't also open/download it.
+    // A drag just ended on this icon — don't also open it.
     if (wasDragged?.current) return;
     onActivate(launcher.id, e);
   }

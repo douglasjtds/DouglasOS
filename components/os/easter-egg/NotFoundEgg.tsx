@@ -50,7 +50,7 @@ export function NotFoundEgg({ dismiss, act }: EggProps) {
         variant="egg"
         actions={
           <>
-            <button ref={cvRef} type="button" data-egg-keep data-egg-action="cv" className={blueScreenActionClass} onClick={() => act({ kind: "downloadCv" })}>
+            <button ref={cvRef} type="button" data-egg-keep data-egg-action="cv" className={blueScreenActionClass} onClick={() => act({ kind: "openCv" })}>
               {t("blueScreen.cv")}
             </button>
             <button type="button" data-egg-keep data-egg-action="contact" className={blueScreenActionClass} onClick={() => act({ kind: "openApp", app: "contact" })}>

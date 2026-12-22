@@ -9,9 +9,9 @@ import { useBalloonStore } from "@/lib/store/balloonStore";
 import { EASTER_EGG_MESSAGE_ID } from "@/lib/assistant/easterEgg";
 import { launch } from "@/lib/apps/launch";
 
-const downloadSpy = vi.fn();
-vi.mock("@/lib/download", () => ({
-  downloadFile: (...args: unknown[]) => downloadSpy(...args),
+const openLinkSpy = vi.fn();
+vi.mock("@/lib/openLink", () => ({
+  openLink: (...args: unknown[]) => openLinkSpy(...args),
 }));
 
 /** Open the egg through the real launcher and wait for the lazy chunk. */
@@ -31,7 +31,7 @@ describe("DON'T OPEN THIS.exe", () => {
 
   beforeEach(() => {
     sessionStorage.clear();
-    downloadSpy.mockClear();
+    openLinkSpy.mockClear();
     useDontOpenThisStore.setState({ active: null, seq: 0 });
     useBalloonStore.setState({ queue: [] });
     say = vi.spyOn(useAssistantStore.getState(), "say");
@@ -57,10 +57,10 @@ describe("DON'T OPEN THIS.exe", () => {
     expect(document.querySelector("[data-easter-egg]")).toBeNull();
   });
 
-  it("A: Download CV downloads and leaves without a comment", async () => {
+  it("A: View CV opens it and leaves without a comment", async () => {
     await openEgg();
     fireEvent.click(document.querySelector('[data-egg-action="cv"]')!);
-    expect(downloadSpy).toHaveBeenCalledWith("/resume.pdf", "Douglas-Tertuliano-CV.pdf");
+    expect(openLinkSpy).toHaveBeenCalledWith("/resume.pdf", true);
     expect(useDontOpenThisStore.getState().active).toBeNull();
     expect(say).not.toHaveBeenCalled();
   });
@@ -144,8 +144,8 @@ describe("NotFoundPage", () => {
   it("renders the blue screen with plain recovery links", () => {
     renderWithIntl(<NotFoundPage />);
     expect(screen.getByRole("heading", { level: 1, name: /couldn't find the page/ })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Download CV" })).toHaveAttribute("href", "/resume.pdf");
-    expect(screen.getByRole("link", { name: "Download CV" })).toHaveAttribute("download", "Douglas-Tertuliano-CV.pdf");
+    expect(screen.getByRole("link", { name: "View CV" })).toHaveAttribute("href", "/resume.pdf");
+    expect(screen.getByRole("link", { name: "View CV" })).toHaveAttribute("target", "_blank");
     expect(screen.getByRole("link", { name: "Talk to Douglas" })).toHaveAttribute("href", "/en#open=contact");
     expect(screen.getByRole("link", { name: "Back to desktop" })).toHaveAttribute("href", "/en");
   });

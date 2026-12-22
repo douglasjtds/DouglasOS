@@ -58,8 +58,8 @@ export async function StaticContent({ locale }: { locale: string }) {
           </h1>
           <p>{about("location")}</p>
           <p>
-            <a href={RESUME.href} download={RESUME.filename}>
-              {t("resume.download")}
+            <a href={RESUME.href} target="_blank" rel="noopener noreferrer">
+              {t("resume.view")}
             </a>
           </p>
         </header>

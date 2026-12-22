@@ -150,11 +150,11 @@ export function Conversation() {
         <div role="group" aria-label={t("conversation.toolbar")} className="flex shrink-0 gap-1">
           <Button
             data-messenger-shortcut="cv"
-            onClick={() => runMessengerAction({ kind: "downloadCv" })}
+            onClick={() => runMessengerAction({ kind: "openCv" })}
             className="min-w-0 px-1.5 max-md:h-touch-target"
           >
             <ResumeIcon size={16} />
-            <span>{t("conversation.downloadCv")}</span>
+            <span>{t("conversation.openCv")}</span>
           </Button>
           <Button
             data-messenger-shortcut="contact"

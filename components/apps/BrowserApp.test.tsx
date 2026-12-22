@@ -11,7 +11,6 @@ const openLinkSpy = vi.fn();
 vi.mock("@/lib/openLink", () => ({
   openLink: (...args: unknown[]) => openLinkSpy(...args),
 }));
-vi.mock("@/lib/download", () => ({ downloadFile: vi.fn() }));
 
 const address = () => screen.getByRole("textbox", { name: "Address" });
 const tabs = () => screen.getAllByRole("tab");

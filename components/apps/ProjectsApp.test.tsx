@@ -8,9 +8,9 @@ import { renderWithIntl } from "@/test/renderWithIntl";
 import ProjectsApp from "@/components/apps/ProjectsApp";
 import { Z_BASE, useWindowStore } from "@/lib/store/windowStore";
 
-const downloadSpy = vi.fn();
-vi.mock("@/lib/download", () => ({
-  downloadFile: (...args: unknown[]) => downloadSpy(...args),
+const openLinkSpy = vi.fn();
+vi.mock("@/lib/openLink", () => ({
+  openLink: (...args: unknown[]) => openLinkSpy(...args),
 }));
 
 const store = () => useWindowStore.getState();
@@ -27,7 +27,7 @@ async function typeAddress(value: string) {
 
 describe("ProjectsApp (DouglasOS Explorer)", () => {
   beforeEach(() => {
-    downloadSpy.mockClear();
+    openLinkSpy.mockClear();
     useWindowStore.setState({ windows: {}, order: [], focusedId: null, topZ: Z_BASE, openCount: 0 });
     act(() => store().openWindow("projects"));
   });
@@ -131,15 +131,15 @@ describe("ProjectsApp (DouglasOS Explorer)", () => {
     expect(store().windows.projects).toBeDefined();
   });
 
-  it("Favorites lists the projects; File → Download CV downloads it", async () => {
+  it("Favorites lists the projects; File → View CV opens it", async () => {
     renderWithIntl(<ProjectsApp />);
     await userEvent.click(screen.getByRole("menuitem", { name: "Favorites" }));
     await userEvent.click(screen.getByRole("menuitem", { name: "DouglasOS" }));
     expect(route()).toBe("douglasos");
 
     await userEvent.click(screen.getByRole("menuitem", { name: "File" }));
-    await userEvent.click(screen.getByRole("menuitem", { name: "Download CV" }));
-    expect(downloadSpy).toHaveBeenCalled();
+    await userEvent.click(screen.getByRole("menuitem", { name: "View CV" }));
+    expect(openLinkSpy).toHaveBeenCalledWith("/resume.pdf", true);
   });
 
   it("follows routes set from outside (openWindow with a destination)", () => {

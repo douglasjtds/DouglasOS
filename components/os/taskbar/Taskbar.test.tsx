@@ -6,9 +6,9 @@ import { Taskbar } from "@/components/os/taskbar/Taskbar";
 import { Z_BASE, useWindowStore } from "@/lib/store/windowStore";
 import { useShellStore } from "@/lib/store/shellStore";
 
-const downloadSpy = vi.fn();
-vi.mock("@/lib/download", () => ({
-  downloadFile: (...args: unknown[]) => downloadSpy(...args),
+const openLinkSpy = vi.fn();
+vi.mock("@/lib/openLink", () => ({
+  openLink: (...args: unknown[]) => openLinkSpy(...args),
 }));
 // The locale toggle uses next-intl's router, which needs the Next runtime.
 vi.mock("@/i18n/navigation", () => ({
@@ -25,7 +25,7 @@ function taskButton(name: RegExp) {
 
 describe("Taskbar", () => {
   beforeEach(() => {
-    downloadSpy.mockClear();
+    openLinkSpy.mockClear();
     useWindowStore.setState({ windows: {}, order: [], focusedId: null, topZ: Z_BASE, openCount: 0 });
     useShellStore.setState({ phase: "desktop", startMenuOpen: false, dialog: null });
   });
@@ -101,11 +101,11 @@ describe("Taskbar", () => {
     ).toHaveLength(0);
   });
 
-  it("Quick Launch downloads the CV and opens Contact in one click each", async () => {
+  it("Quick Launch opens the CV and opens Contact in one click each", async () => {
     renderWithIntl(<Taskbar />);
     const quick = screen.getByRole("group", { name: "Quick Launch" });
-    await userEvent.click(within(quick).getByRole("button", { name: "Download CV" }));
-    expect(downloadSpy).toHaveBeenCalledWith("/resume.pdf", "Douglas-Tertuliano-CV.pdf");
+    await userEvent.click(within(quick).getByRole("button", { name: "View CV" }));
+    expect(openLinkSpy).toHaveBeenCalledWith("/resume.pdf", true);
     await userEvent.click(within(quick).getByRole("button", { name: "Contact" }));
     expect(win().windows.contact).toBeDefined();
   });

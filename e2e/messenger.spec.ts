@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { gotoDesktop, messengerToast, messengerTray, startButton, startItem, windowById } from "./helpers";
+import { gotoDesktop, messengerToast, messengerTray, startButton, startItem, windowById, expectCvTab } from "./helpers";
 
 /** Decode one query parameter of a mailto:/wa.me link. */
 function param(href: string, name: string): string | null {
@@ -29,11 +29,9 @@ test.describe("DouglasOS Messenger", () => {
     await field.fill("cv");
     await field.press("Enter");
     await expect(log).toContainText("You say:");
-    const cvLink = log.locator('[data-messenger-action="downloadCv"]').last();
+    const cvLink = log.locator('[data-messenger-action="openCv"]').last();
     await expect(cvLink).toBeVisible();
-    const downloadPromise = page.waitForEvent("download");
-    await cvLink.click();
-    expect((await downloadPromise).suggestedFilename()).toContain(".pdf");
+    await expectCvTab(page, () => cvLink.click());
 
     await messenger.locator('[data-quick-reply="leaveMessage"]').click();
     const form = messenger.locator("[data-messenger-form]");

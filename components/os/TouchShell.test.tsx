@@ -10,9 +10,9 @@ import { Z_BASE, useWindowStore } from "@/lib/store/windowStore";
 import { useShellStore } from "@/lib/store/shellStore";
 import { useDesktopStore } from "@/lib/store/desktopStore";
 
-const downloadSpy = vi.fn();
-vi.mock("@/lib/download", () => ({
-  downloadFile: (...args: unknown[]) => downloadSpy(...args),
+const openLinkSpy = vi.fn();
+vi.mock("@/lib/openLink", () => ({
+  openLink: (...args: unknown[]) => openLinkSpy(...args),
 }));
 vi.mock("@/i18n/navigation", () => ({
   usePathname: () => "/",
@@ -26,7 +26,7 @@ describe("touch shell (< 768px)", () => {
   beforeEach(() => {
     window.innerWidth = 390;
     window.innerHeight = 844;
-    downloadSpy.mockClear();
+    openLinkSpy.mockClear();
     useWindowStore.setState({ windows: {}, order: [], focusedId: null, topZ: Z_BASE, openCount: 0 });
     useShellStore.setState({ phase: "desktop", startMenuOpen: false, dialog: null });
     useDesktopStore.getState().resetLayout();
@@ -46,12 +46,12 @@ describe("touch shell (< 768px)", () => {
     expect(useDesktopStore.getState().iconCells).toBe(saved);
   });
 
-  it("a single tap opens an icon and the CV icon downloads", async () => {
+  it("a single tap opens an icon and the CV icon opens in a new tab", async () => {
     renderWithIntl(<Desktop />);
     await userEvent.click(screen.getByRole("option", { name: "Contact" }));
     expect(win().windows.contact).toBeDefined();
     await userEvent.click(screen.getByRole("option", { name: "resume.pdf" }));
-    expect(downloadSpy).toHaveBeenCalledTimes(1);
+    expect(openLinkSpy).toHaveBeenCalledTimes(1);
   });
 
   it("does not drag icons", () => {
@@ -99,12 +99,12 @@ describe("touch shell (< 768px)", () => {
     expect(within(all).getAllByRole("menuitem").length).toBeGreaterThanOrEqual(8);
 
     await userEvent.click(within(menu).getByRole("menuitem", { name: "Résumé (CV)" }));
-    expect(downloadSpy).toHaveBeenCalledTimes(1);
+    expect(openLinkSpy).toHaveBeenCalledTimes(1);
   });
 
   it("taskbar keeps Quick Launch and collapses the language toggle into one button", () => {
     renderWithIntl(<Taskbar />);
-    expect(screen.getByRole("button", { name: "Download CV" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "View CV" })).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: "Language: English. Switch to Português" }),
     ).toHaveTextContent("EN");
